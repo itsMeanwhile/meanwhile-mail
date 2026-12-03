@@ -5,10 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink, ImagePlus, LockKeyhole, Palette } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { useBranding } from "@/components/branding-provider";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Label } from "@/design-system";
 import { BRANDING_ICON_ACCEPT, saveBranding } from "./utils";
 
 export default function BrandingPage() {
@@ -44,7 +41,6 @@ export default function BrandingPage() {
 				<Card className="rounded-3xl border-0 bg-white p-6">
 					<CardHeader className="py-0">
 						<CardTitle className="flex items-center gap-2"><LockKeyhole className="h-5 w-5" />{t("branding.licenseRequired")}</CardTitle>
-						<CardDescription>{t("branding.originalNote")}</CardDescription>
 					</CardHeader>
 					<CardContent className="flex flex-col gap-3 pt-6 sm:flex-row">
 						<Button asChild>

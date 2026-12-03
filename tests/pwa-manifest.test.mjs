@@ -34,10 +34,16 @@ test("manifest has a maskable icon entry that exists in public/", async () => {
 	assert.equal(bytes.readUInt32BE(20), 512, "PNG height");
 });
 
-test("manifest keeps the existing any-purpose icons", async () => {
+test("MeanMail manifest keeps icons at their declared sizes", async () => {
 	const manifest = await loadManifest();
+	assert.equal(manifest.name, "MeanMail");
+	assert.equal(manifest.short_name, "MeanMail");
 	const anyIcons = manifest.icons.filter((icon) => !icon.purpose || icon.purpose === "any");
 	assert.deepEqual(anyIcons.map((icon) => icon.src), ["/icon-192.png", "/icon-512.png"]);
+	for (const { src, sizes } of anyIcons) {
+		const bytes = readFileSync(join(root, "public", src));
+		assert.equal(`${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}`, sizes, src);
+	}
 });
 
 test("manifest theme_color matches the light viewport theme colour", async () => {
@@ -52,11 +58,13 @@ test("manifest theme_color matches the light viewport theme colour", async () =>
 test("maskable icon artwork fits inside the safe-zone circle", async () => {
 	const { default: sharp } = await import("sharp");
 	const { data, info } = await sharp(join(root, "public/icon-maskable-512.png")).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+	const background = data.subarray(0, 3);
 	let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
 	for (let y = 0; y < info.height; y++) {
 		for (let x = 0; x < info.width; x++) {
 			const i = (y * info.width + x) * 4;
-			if (data[i + 3] > 16 && !(data[i] > 250 && data[i + 1] > 250 && data[i + 2] > 250)) {
+			if (data[i + 3] !== 255) assert.fail(`Transparent maskable pixel at ${x},${y}`);
+			if (background.some((channel, c) => Math.abs(channel - data[i + c]) > 16)) {
 				x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
 			}
 		}

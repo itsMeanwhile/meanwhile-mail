@@ -4,13 +4,8 @@ import { mobilePrimaryActionClass } from "@/components/page-header-utils";
 import { useEffect, useState } from "react";
 import { Plus } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select } from "@/components/ui/select";
+import { Button, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Input, Label, Select } from "@/design-system";
 import { authFetch } from "@/lib/auth/client";
-import { LicenseRequiredOverlay } from "@/components/license-required-overlay";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { defaultTranslator } from "@/lib/i18n/utils";
 import { AccountAliases } from "./account-aliases";
@@ -18,10 +13,12 @@ import { AccountsTable } from "./accounts-table";
 import { DeleteAccountsDialog } from "./delete-accounts-dialog";
 import type { Account, AccountAliasDraft, AccountResponse, Domain } from "./types";
 
-async function fetchAccounts(): Promise<AccountResponse> {
+async function fetchAccounts(): Promise<AccountResponse | null> {
 	const response = await authFetch("/api/accounts");
 	const data = (await response.json()) as AccountResponse;
-	if (!response.ok) throw new Error(data.error ?? defaultTranslator("accounts.loadFailed"));
+	// ponytail: Match the license denial message until the API provides an error code.
+	if (response.status === 403 && data?.error === "A Pro or Team license is required to manage accounts") return null;
+	if (!response.ok || !Array.isArray(data?.accounts)) throw new Error(data?.error ?? defaultTranslator("accounts.loadFailed"));
 	return data;
 }
 
@@ -30,7 +27,9 @@ export default function AccountsPage() {
 	const currentUser = useCurrentUser();
 	const canManage = !!currentUser && (currentUser.isPrimaryAdmin || currentUser.canManageUsers);
 	const canChooseRole = !!currentUser?.isPrimaryAdmin;
-	const [accounts, setAccounts] = useState<Account[]>([]);
+	const [accountList, setAccountList] = useState<AccountResponse | null>();
+	const accounts = accountList?.accounts ?? null;
+	const seats = accountList?.seats;
 	const [domains, setDomains] = useState<Domain[]>([]);
 	const [username, setUsername] = useState("");
 	const [domainId, setDomainId] = useState("");
@@ -42,33 +41,27 @@ export default function AccountsPage() {
 	const [saving, setSaving] = useState(false);
 	const [createOpen, setCreateOpen] = useState(false);
 	const [message, setMessage] = useState<string | null>(null);
-	const [seats, setSeats] = useState<AccountResponse["seats"] | null>(null);
-	const [teamRequired, setTeamRequired] = useState(false);
 	const [selected, setSelected] = useState<Set<string>>(new Set());
 	const [deleteOpen, setDeleteOpen] = useState(false);
 	const [restoringId, setRestoringId] = useState<string | null>(null);
 
 	async function loadAccounts() {
-		const data = await fetchAccounts();
-		setAccounts(data.accounts ?? []);
-		setSeats(data.seats ?? null);
+		setAccountList(await fetchAccounts());
 	}
 
 	useEffect(() => {
 		fetchAccounts().then(async (list) => {
-			setAccounts(list.accounts ?? []);
-			setSeats(list.seats ?? null);
+			setAccountList(list);
+			if (list === null) return;
 			const response = await authFetch("/api/domains");
 			const data = (await response.json()) as { domains?: Domain[]; error?: string };
 			if (!response.ok) throw new Error(data.error ?? t("accounts.domainsFailed"));
 			setDomains(data.domains ?? []);
 			setDomainId(data.domains?.[0]?.id ?? "");
 		}).catch((error) => {
-			const text = error instanceof Error ? error.message : t("accounts.loadFailed");
-			setTeamRequired(/(pro|team) license/i.test(text) && !/seats/i.test(text));
-			setMessage(text);
+			setMessage(error instanceof Error ? error.message : t("accounts.loadFailed"));
 		}).finally(() => setLoading(false));
-	}, []);
+	}, [t]);
 
 	async function createAccount(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault();
@@ -110,15 +103,33 @@ export default function AccountsPage() {
 		}
 	}
 
+	if (accountList === null) {
+		return (
+			<div>
+				<h1 className="text-2xl font-medium text-fg md:text-3xl">{t("accounts.title")}</h1>
+				<p className="mt-2 text-sm text-fg-muted">{t("license.required", { tier: "Pro or Team" })}</p>
+			</div>
+		);
+	}
+
 	const seatsFull = !!seats && seats.limit !== null && seats.used >= seats.limit;
 
 	return <div className="space-y-6">
-		<div className="flex items-center justify-between gap-4"><div><h1 className="text-2xl md:text-3xl font-medium text-neutral-900">{t("accounts.title")}</h1><p className="mt-2 text-sm text-neutral-500">{t("accounts.description")}</p>{seats && seats.limit !== null && <p className={`mt-1 text-sm ${seatsFull ? "text-amber-700" : "text-neutral-500"}`}>{t("accounts.seatsUsed", { used: seats.used, limit: seats.limit })}{seatsFull ? ` ${t("accounts.seatsFull")}` : ""}</p>}</div>{!teamRequired && canManage && <Button disabled={seatsFull} className={mobilePrimaryActionClass} onClick={() => setCreateOpen(true)}><Plus className="h-4 w-4" />{t("accounts.new")}</Button>}</div>
-		{message && !createOpen && <p role="alert" className="text-sm text-red-600">{message}</p>}
-		<div className="relative">{teamRequired && <LicenseRequiredOverlay required="Pro or Team"><div className="min-h-48 rounded-3xl bg-white" /></LicenseRequiredOverlay>}
-			<AccountsTable accounts={accounts} currentUserId={currentUser?.id} isPrimaryAdmin={!!currentUser?.isPrimaryAdmin} loading={loading} selected={selected} onSelectedChange={setSelected} onDeleteSelected={() => setDeleteOpen(true)} onRestore={restoreAccount} restoringId={restoringId} />
+		<div className="flex items-center justify-between gap-4">
+			<div>
+				<h1 className="text-2xl font-medium text-fg md:text-3xl">{t("accounts.title")}</h1>
+				<p className="mt-2 text-sm text-fg-muted">{t("accounts.description")}</p>
+				{seats && seats.limit !== null && <p className={`mt-1 text-sm ${seatsFull ? "text-warning" : "text-fg-muted"}`}>{t("accounts.seatsUsed", { used: seats.used, limit: seats.limit })}{seatsFull ? ` ${t("accounts.seatsFull")}` : ""}</p>}
+			</div>
+			{!loading && accounts && canManage && <Button disabled={seatsFull} className={mobilePrimaryActionClass} onClick={() => setCreateOpen(true)}><Plus className="h-4 w-4" />{t("accounts.new")}</Button>}
 		</div>
-		<DeleteAccountsDialog open={deleteOpen} onOpenChange={setDeleteOpen} accounts={accounts.filter((account) => selected.has(account.id))} candidates={accounts} onDeleted={async () => { setDeleteOpen(false); setSelected(new Set()); await loadAccounts(); }} />
+		{message && !createOpen && <p role="alert" className="text-sm text-danger-strong">{message}</p>}
+		{accounts ? (
+			<>
+				<AccountsTable accounts={accounts} currentUserId={currentUser?.id} isPrimaryAdmin={!!currentUser?.isPrimaryAdmin} loading={loading} selected={selected} onSelectedChange={setSelected} onDeleteSelected={() => setDeleteOpen(true)} onRestore={restoreAccount} restoringId={restoringId} />
+				<DeleteAccountsDialog open={deleteOpen} onOpenChange={setDeleteOpen} accounts={accounts.filter((account) => selected.has(account.id))} candidates={accounts} onDeleted={async () => { setDeleteOpen(false); setSelected(new Set()); await loadAccounts(); }} />
+			</>
+		) : loading && <p role="status" className="text-sm text-fg-muted">{t("common.loading")}</p>}
 		<Dialog open={createOpen} onOpenChange={setCreateOpen}><DialogContent className="max-h-[calc(100dvh-4rem)] w-[min(640px,calc(100vw-32px))] overflow-y-auto"><DialogHeader><DialogTitle>{t("accounts.addTitle")}</DialogTitle><DialogDescription>{t("accounts.addDescription")}</DialogDescription></DialogHeader><form onSubmit={createAccount}><fieldset disabled={saving} className="space-y-4">
 			<div className="space-y-2"><Label htmlFor="account-username">{t("auth.email")}</Label><div className="flex h-10 overflow-hidden rounded-md border border-neutral-200 bg-white"><Input id="account-username" value={username} onChange={(event) => setUsername(event.target.value)} placeholder={t("accounts.username")} className="min-w-0 flex-1 rounded-none border-0 shadow-none" required /><span className="flex items-center text-sm text-neutral-500">@</span><Select aria-label={t("accounts.domain")} value={domainId} onChange={(event) => setDomainId(event.target.value)} containerClassName="min-w-0 max-w-[55%] shrink-0 rounded-none border-0 px-0" className="bg-transparent px-3 text-sm" required><option value="">{t("accounts.selectDomain")}</option>{domains.map((domain) => <option key={domain.id} value={domain.id}>{domain.hostname}</option>)}</Select></div></div>
 			<div className="space-y-2"><Label htmlFor="account-password">{t("auth.password")}</Label><Input id="account-password" type="password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required /></div>

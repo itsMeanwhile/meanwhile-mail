@@ -8,35 +8,47 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-	--color-neutral-500: #6b6b6b;
-	--background: #f6f8fc;
-	--foreground: #202124;
+	--color-neutral-500: #595959;
+	--background: #f7f7f7;
+	--foreground: #0d0d0d;
 	--card: #ffffff;
-	--muted: #eef3fb;
-	--border: #dadce0;
-	--primary: #0b57d0;
+	--muted: #ededed;
+	--border: #d9d9d9;
+	--primary: #0d0d0d;
 	--primary-foreground: #ffffff;
+	--color-blue-50: #eef5e6;
+	--color-blue-100: #e3f0d5;
+	--color-blue-200: #c8e3ad;
+	--color-blue-300: #9fd16d;
+	--color-blue-400: #6ea836;
+	--color-blue-500: #3d7d00;
+	--color-blue-600: #2f6b00;
+	--color-blue-700: #1f4a00;
+	--color-blue-800: #183a00;
+	--color-blue-900: #112a00;
+	--color-blue-950: #0a1a00;
 }
 
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
-	--no-font-mono: var(--font-geist-mono);
+	--font-sans: var(--font-inter);
+	--font-mono: var(--font-ibm-plex-mono);
+	--font-serif: var(--font-instrument-serif);
 }
 
 body {
 	background: var(--background);
 	color: var(--foreground);
-	font-family: var(--font-geist-sans), system-ui, sans-serif;
+	font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 pre {
-	font-family: var(--font-geist-sans), system-ui, sans-serif;
+	font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 .text {
-	font-family: var(--font-geist-sans), system-ui, sans-serif;
+	font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 @keyframes dialog-overlay-show {
@@ -238,81 +250,81 @@ button {
    instead of dimming it. */
 .dark {
 	color-scheme: dark;
-	--background: #202124;
-	--foreground: #e8eaed;
-	--card: #292a2d;
-	--muted: #303134;
-	--border: #3c4043;
-	--primary: #8ab4f8;
-	--primary-foreground: #202124;
-	--color-white: #292a2d;
+	--background: #0d0d0d;
+	--foreground: #ededed;
+	--card: #121212;
+	--muted: #161819;
+	--border: #262626;
+	--primary: #a8ff36;
+	--primary-foreground: #0d0d0d;
+	--color-white: #121212;
 	--color-black: #000;
-	--color-neutral-50: #303134;
-	--color-neutral-100: #35363a;
-	--color-neutral-200: #3c4043;
-	--color-neutral-300: #5f6368;
-	--color-neutral-400: #9aa0a6;
-	--color-neutral-500: #a8aeb4;
-	--color-neutral-600: #bdc1c6;
-	--color-neutral-700: #dadce0;
-	--color-neutral-800: #e8eaed;
-	--color-neutral-900: #f1f3f4;
+	--color-neutral-50: #161819;
+	--color-neutral-100: #1c1d1f;
+	--color-neutral-200: #262626;
+	--color-neutral-300: #3a3a3c;
+	--color-neutral-400: #8c8c8c;
+	--color-neutral-500: #999999;
+	--color-neutral-600: #b5b5b5;
+	--color-neutral-700: #d9d9d9;
+	--color-neutral-800: #ededed;
+	--color-neutral-900: #f5f5f5;
 	--color-neutral-950: #ffffff;
-	--color-gray-50: #303134;
-	--color-gray-100: #35363a;
-	--color-gray-200: #3c4043;
-	--color-gray-300: #5f6368;
-	--color-gray-400: #80868b;
-	--color-gray-500: #9aa0a6;
-	--color-gray-600: #bdc1c6;
-	--color-gray-700: #dadce0;
-	--color-gray-800: #e8eaed;
-	--color-gray-900: #f1f3f4;
+	--color-gray-50: #161819;
+	--color-gray-100: #1c1d1f;
+	--color-gray-200: #262626;
+	--color-gray-300: #3a3a3c;
+	--color-gray-400: #8c8c8c;
+	--color-gray-500: #999999;
+	--color-gray-600: #b5b5b5;
+	--color-gray-700: #d9d9d9;
+	--color-gray-800: #ededed;
+	--color-gray-900: #f5f5f5;
 	--color-gray-950: #ffffff;
-	--color-stone-50: #303134;
-	--color-stone-100: #35363a;
-	--color-stone-200: #3c4043;
-	--color-stone-300: #5f6368;
-	--color-stone-400: #80868b;
-	--color-stone-500: #9aa0a6;
-	--color-stone-600: #bdc1c6;
-	--color-stone-700: #dadce0;
-	--color-stone-800: #e8eaed;
-	--color-stone-900: #f1f3f4;
+	--color-stone-50: #161819;
+	--color-stone-100: #1c1d1f;
+	--color-stone-200: #262626;
+	--color-stone-300: #3a3a3c;
+	--color-stone-400: #8c8c8c;
+	--color-stone-500: #999999;
+	--color-stone-600: #b5b5b5;
+	--color-stone-700: #d9d9d9;
+	--color-stone-800: #ededed;
+	--color-stone-900: #f5f5f5;
 	--color-stone-950: #ffffff;
-	--color-zinc-50: #303134;
-	--color-zinc-100: #35363a;
-	--color-zinc-200: #3c4043;
-	--color-zinc-300: #5f6368;
-	--color-zinc-400: #80868b;
-	--color-zinc-500: #9aa0a6;
-	--color-zinc-600: #bdc1c6;
-	--color-zinc-700: #dadce0;
-	--color-zinc-800: #e8eaed;
-	--color-zinc-900: #f1f3f4;
+	--color-zinc-50: #161819;
+	--color-zinc-100: #1c1d1f;
+	--color-zinc-200: #262626;
+	--color-zinc-300: #3a3a3c;
+	--color-zinc-400: #8c8c8c;
+	--color-zinc-500: #999999;
+	--color-zinc-600: #b5b5b5;
+	--color-zinc-700: #d9d9d9;
+	--color-zinc-800: #ededed;
+	--color-zinc-900: #f5f5f5;
 	--color-zinc-950: #ffffff;
-	--color-slate-50: #303134;
-	--color-slate-100: #35363a;
-	--color-slate-200: #3c4043;
-	--color-slate-300: #5f6368;
-	--color-slate-400: #80868b;
-	--color-slate-500: #9aa0a6;
-	--color-slate-600: #bdc1c6;
-	--color-slate-700: #dadce0;
-	--color-slate-800: #e8eaed;
-	--color-slate-900: #f1f3f4;
+	--color-slate-50: #161819;
+	--color-slate-100: #1c1d1f;
+	--color-slate-200: #262626;
+	--color-slate-300: #3a3a3c;
+	--color-slate-400: #8c8c8c;
+	--color-slate-500: #999999;
+	--color-slate-600: #b5b5b5;
+	--color-slate-700: #d9d9d9;
+	--color-slate-800: #ededed;
+	--color-slate-900: #f5f5f5;
 	--color-slate-950: #ffffff;
-	--color-blue-50: #2c3d57;
-	--color-blue-100: #33486a;
-	--color-blue-200: oklch(42.4% 0.199 265.638);
-	--color-blue-300: oklch(48.8% 0.243 264.376);
-	--color-blue-400: oklch(54.6% 0.245 262.881);
-	--color-blue-500: oklch(62.3% 0.214 259.815);
-	--color-blue-600: oklch(70.7% 0.165 254.624);
-	--color-blue-700: oklch(80.9% 0.105 251.813);
-	--color-blue-800: oklch(88.2% 0.059 254.128);
-	--color-blue-900: oklch(93.2% 0.032 255.585);
-	--color-blue-950: oklch(97% 0.014 254.604);
+	--color-blue-50: #141a11;
+	--color-blue-100: #1f271b;
+	--color-blue-200: #2b3824;
+	--color-blue-300: #466137;
+	--color-blue-400: #6e9c44;
+	--color-blue-500: #82ff1c;
+	--color-blue-600: #a8ff36;
+	--color-blue-700: #b1ff21;
+	--color-blue-800: #c8ff66;
+	--color-blue-900: #e2ffb0;
+	--color-blue-950: #f3ffe0;
 	--color-red-50: oklch(25.8% 0.092 26.042);
 	--color-red-100: oklch(39.6% 0.141 25.723);
 	--color-red-200: oklch(44.4% 0.177 26.899);
@@ -485,9 +497,13 @@ button {
 .dark .border-white { border-color: #fff; }
 /* Dark chips with white text (tooltip, compose header): the chip turns light, the text turns dark */
 .dark .bg-neutral-900.text-white, .dark .bg-neutral-800.text-white, .dark .bg-neutral-950.text-white { color: var(--color-neutral-50); }
-/* Buttons and highlights with white text keep their original saturated background, not the inverted one */
-.dark .bg-blue-600 { background-color: oklch(54.6% 0.245 262.881); }
-.dark .bg-blue-700, .dark .hover\:bg-blue-700:hover { background-color: oklch(48.8% 0.243 264.376); }
+/* Buttons and highlights with white text keep high-contrast fills in dark mode */
+.dark .bg-blue-600 { background-color: #a8ff36; color: #0d0d0d; }
+.dark .bg-blue-700, .dark .hover\:bg-blue-700:hover { background-color: #b1ff21; color: #0d0d0d; }
+.dark .bg-blue-600.text-white,
+.dark .bg-blue-600 .text-white,
+.dark .bg-blue-700.text-white,
+.dark .bg-blue-700 .text-white { color: #0d0d0d; }
 .dark .bg-red-600 { background-color: oklch(57.7% 0.245 27.325); }
 .dark .bg-red-700, .dark .hover\:bg-red-700:hover { background-color: oklch(50.5% 0.213 27.518); }
 .dark .bg-green-600 { background-color: oklch(62.7% 0.194 149.214); }
@@ -496,13 +512,18 @@ button {
 .dark .bg-teal-600 { background-color: oklch(60% 0.118 184.704); }
 .dark .bg-pink-600 { background-color: oklch(59.2% 0.249 0.584); }
 .dark .bg-orange-600 { background-color: oklch(64.6% 0.222 41.116); }
-/* Fixed-hex backgrounds (page, panels) and their hover: variants (inbox rows, mailbox selector) */
-.dark .bg-\[\#f6f8fc\], .dark .bg-\[\#f7f9fc\] { background-color: #202124; }
-.dark .bg-\[\#f2f6fc\], .dark .bg-\[\#f1f4fa\], .dark .bg-\[\#f0f3f9\] { background-color: #303134; }
-.dark .bg-\[\#eef3fb\], .dark .bg-\[\#eaf1fb\], .dark .bg-\[\#e6ecf6\] { background-color: #383a3e; }
+/* Fixed-hex backgrounds (page, panels) and their hover: variants mapped to Meanwhile surfaces */
+.bg-\[\#f6f8fc\], .bg-\[\#f7f9fc\] { background-color: #f7f7f7; }
+.bg-\[\#f2f6fc\], .bg-\[\#f1f4fa\], .bg-\[\#f0f3f9\] { background-color: #f0f0f0; }
+.bg-\[\#eef3fb\], .bg-\[\#eaf1fb\], .bg-\[\#e6ecf6\] { background-color: #ededed; }
+.hover\:bg-\[\#f2f6fc\]:hover { background-color: #ededed; }
+.hover\:bg-\[\#e6ecf6\]:hover { background-color: #e6e6e6; }
+.dark .bg-\[\#f6f8fc\], .dark .bg-\[\#f7f9fc\] { background-color: #0d0d0d; }
+.dark .bg-\[\#f2f6fc\], .dark .bg-\[\#f1f4fa\], .dark .bg-\[\#f0f3f9\] { background-color: #161819; }
+.dark .bg-\[\#eef3fb\], .dark .bg-\[\#eaf1fb\], .dark .bg-\[\#e6ecf6\] { background-color: #1c1d1f; }
 .dark .hover\:bg-\[\#f2f6fc\]:hover,
-.dark .bg-\[\#f2f6fc\] { background-color: #35363a; }
-.dark .hover\:bg-\[\#e6ecf6\]:hover { background-color: #3c4043; }
+.dark .bg-\[\#f2f6fc\] { background-color: #1c1d1f; }
+.dark .hover\:bg-\[\#e6ecf6\]:hover { background-color: #262626; }
 /* Soft shadows turn dark */
 .dark .shadow-neutral-200, .dark .shadow-neutral-300 { --tw-shadow-color: rgb(0 0 0 / 0.6); }
 /* HTML emails assume a white background: keep them on light "paper" inside the dark theme */

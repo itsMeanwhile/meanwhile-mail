@@ -48,7 +48,7 @@ export default async function HomePage() {
 
   return (
     <HomeAuthProvider initialUser={initialUser}>
-    <div className="safe-area min-h-dvh bg-[#f6f8fc] text-neutral-900">
+    <div className="safe-area min-h-dvh bg-canvas text-fg">
       <header className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -80,11 +80,11 @@ export default async function HomePage() {
       <main>
         <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-12 pt-8 sm:px-6 md:pt-16 lg:grid-cols-[0.86fr_1.14fr] lg:px-8">
           <div className="flex max-w-2xl flex-col justify-center">
-            <div className="mb-6 flex w-fit items-center gap-2 text-sm font-medium text-blue-800">
+            <div className="mb-6 flex w-fit items-center gap-2 text-sm font-medium text-accent">
               <ShieldCheck className="h-4 w-4" />
               {t("home.badge")}
             </div>
-            <h1 className="max-w-[12ch] text-5xl font-semibold leading-[0.96] tracking-tight text-neutral-950 sm:text-6xl lg:text-7xl">
+            <h1 className="max-w-[12ch] font-serif text-5xl font-normal leading-[0.96] tracking-tight text-fg sm:text-6xl lg:text-7xl">
               {t("home.headline")}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">

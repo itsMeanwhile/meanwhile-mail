@@ -4,17 +4,27 @@
  * Only the tokens whose dark value is not a palette remap are redefined under `.dark`.
  */
 :root {
-	--ds-canvas-hover: #f2f6fc;
-	--ds-accent-surface: #eaf1fb;
-	--ds-primary: var(--color-blue-600);
-	--ds-primary-hover: var(--color-blue-700);
+	--ds-canvas-hover: #ededed;
+	--ds-accent-surface: #eef5e6;
+	--ds-primary: #0d0d0d;
+	--ds-primary-hover: #232220;
+	--ds-on-fill: #ffffff;
+	--ds-accent: #2f6b00;
+	--ds-accent-strong: #1f4a00;
+	--ds-accent-tint: #f2f7ec;
+	--ds-accent-selected: #e3f0d5;
 }
 
 .dark {
-	--ds-canvas-hover: #35363a;
-	--ds-accent-surface: #383a3e;
-	--ds-primary: oklch(54.6% 0.245 262.881);
-	--ds-primary-hover: oklch(48.8% 0.243 264.376);
+	--ds-canvas-hover: #1c1d1f;
+	--ds-accent-surface: #1f271b;
+	--ds-primary: #a8ff36;
+	--ds-primary-hover: #b1ff21;
+	--ds-on-fill: #0d0d0d;
+	--ds-accent: #a8ff36;
+	--ds-accent-strong: #b1ff21;
+	--ds-accent-tint: #141a11;
+	--ds-accent-selected: #1f271b;
 }
 
 @theme inline {
@@ -33,21 +43,21 @@
 	--color-fg-secondary: var(--color-neutral-600);
 	--color-fg-muted: var(--color-neutral-500);
 	--color-fg-subtle: var(--color-neutral-400);
-	--color-on-fill: #fff;
+	--color-on-fill: var(--ds-on-fill);
 
 	/* Lines */
 	--color-line: var(--color-neutral-200);
 	--color-line-subtle: var(--color-neutral-100);
 	--color-line-strong: var(--color-neutral-300);
 
-	/* Brand: `primary` is for fills (fixed in dark), `accent` for text and tints (inverted in dark). */
+	/* Brand: high-contrast obsidian in light mode, acid lime in dark mode. */
 	--color-primary: var(--ds-primary);
 	--color-primary-hover: var(--ds-primary-hover);
-	--color-accent: var(--color-blue-600);
-	--color-accent-strong: var(--color-blue-700);
-	--color-accent-tint: var(--color-blue-50);
-	--color-accent-selected: var(--color-blue-100);
-	--color-focus: var(--color-blue-600);
+	--color-accent: var(--ds-accent);
+	--color-accent-strong: var(--ds-accent-strong);
+	--color-accent-tint: var(--ds-accent-tint);
+	--color-accent-selected: var(--ds-accent-selected);
+	--color-focus: var(--ds-accent);
 
 	/* Status */
 	--color-danger: var(--color-red-600);

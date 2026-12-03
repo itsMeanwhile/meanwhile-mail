@@ -5,7 +5,8 @@ import { BadgeDollarSign, Bot, Globe2, KeyRound, Mail, Palette, Users } from "@/
 import { useLanguage } from "@/components/language-provider";
 import type { TranslationKey } from "@/lib/i18n/types";
 import { AdminUpdateCard } from "@/components/admin-update-card";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { useBranding } from "@/components/branding-provider";
+import { Card, CardContent, CardHeader } from "@/design-system";
 import { useCurrentUser } from "@/hooks/use-current-user";
 
 type AdminSection = {
@@ -14,6 +15,7 @@ type AdminSection = {
 	descriptionKey: TranslationKey;
 	icon: typeof Bot;
 	permission?: "primary" | "domains" | "users";
+	paidOnly?: boolean;
 };
 
 const sections: AdminSection[] = [
@@ -43,6 +45,7 @@ const sections: AdminSection[] = [
 		descriptionKey: "admin.section.branding",
 		icon: Palette,
 		permission: "primary",
+		paidOnly: true,
 	},
 	{
 		href: "/licenses",
@@ -50,12 +53,14 @@ const sections: AdminSection[] = [
 		descriptionKey: "admin.section.licenses",
 		icon: BadgeDollarSign,
 		permission: "primary",
+		paidOnly: true,
 	},
 	{
 		href: "/accounts",
 		titleKey: "admin.nav.accounts",
 		descriptionKey: "admin.section.accounts",
 		icon: Users,
+		paidOnly: true,
 	},
 	{
 		href: "/api-keys",
@@ -81,8 +86,10 @@ const sections: AdminSection[] = [
 export default function AdminSettingsPage() {
 	const { t } = useLanguage();
 	const user = useCurrentUser();
+	const { canCustomizeBranding } = useBranding();
 
 	function canSee(section: AdminSection): boolean {
+		if (section.paidOnly && !canCustomizeBranding) return false;
 		if (!section.permission) return true;
 		if (!user) return false;
 		if (section.permission === "primary") return user.isPrimaryAdmin;
