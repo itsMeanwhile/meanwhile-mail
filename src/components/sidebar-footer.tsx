@@ -35,11 +35,18 @@ export function SidebarFooter() {
 }
 
 export function PoweredBy({ className = "px-1" }: { className?: string }) {
+	const { t } = useLanguage();
 	return (
-		<p className={`${className} text-xs font-mono text-fg-muted`}>
-			<a href="https://www.meanwhile.biz.id/" target="_blank" className="hover:underline text-fg-muted" rel="noreferrer">
-				MeanMail v{packageJson.version}
-			</a>
-		</p>
+      <p className={`${className} text-[11px] text-neutral-500`}>
+        {t("navigation.poweredBy")}{" "}
+        <a
+          href="https://www.meanwhile.biz.id/"
+          target="_blank"
+          className="hover:underline text-neutral-500"
+          rel="noreferrer"
+        >
+          MeanMail v{packageJson.version}
+        </a>
+      </p>
 	);
 }

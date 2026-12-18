@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
 		description: "Email for Meanwhile Studio",
 		id: "/",
 		scope: "/",
-		start_url: "/inbox",
+		start_url: "/",
 		display: "standalone",
 		background_color: "#0d0d0d",
 		theme_color: "#f7f7f7",
